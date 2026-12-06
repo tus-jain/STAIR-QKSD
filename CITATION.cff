@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "STAIR paper reproducibility code and data"
+type: software
+authors:
+  - family-names: Jain
+    given-names: Tushar Kumar
+    orcid: "https://orcid.org/0009-0003-6843-2870"
+  - family-names: Mayhall
+    given-names: Nicholas J.
+    orcid: "https://orcid.org/0000-0002-1312-9781"
+license: MIT
+repository-code: "https://github.com/tus-jain/STAIR-QKSD"
+preferred-citation:
+  type: article
+  title: "Statistically tested thresholding suppresses false energies in quantum Krylov subspace diagonalization"
+  authors:
+    - family-names: Jain
+      given-names: Tushar Kumar
+      orcid: "https://orcid.org/0009-0003-6843-2870"
+    - family-names: Mayhall
+      given-names: Nicholas J.
+      orcid: "https://orcid.org/0000-0002-1312-9781"
+  year: 2026
