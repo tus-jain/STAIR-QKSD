@@ -2,7 +2,7 @@
 
 Code and data for the paper
 
-> T. K. Jain and N. J. Mayhall, *Statistically tested thresholding suppresses false energies in quantum Krylov subspace diagonalization*.
+> T. K. Jain and N. J. Mayhall, *As low as possible, but no lower: reliable ground-state energies from noisy quantum Krylov subspace diagonalization*.
 
 Statistically Tested Adaptive Increase in Rank (STAIR) chooses the thresholding rank in quantum Krylov subspace diagonalization (QKSD). It tests the energy of each overlap eigenvector and each drop in the energy against their own noise, estimated with a jackknife over the measurement batches. This repository contains the code and stored data for the figures, tables and reported statistics.
 
