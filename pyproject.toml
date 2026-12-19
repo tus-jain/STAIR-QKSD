@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stair-qksd"
+version = "0.1.0"
+description = "Select the retained rank and estimate ground-state energies in noisy quantum Krylov subspace diagonalization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Tushar Kumar Jain"}, {name = "Nicholas J. Mayhall"}]
+dependencies = ["numpy>=1.23", "scipy>=1.9"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/tus-jain/STAIR-QKSD"
+Paper = "https://arxiv.org/abs/2612.12031"
+"Paper snapshot" = "https://github.com/tus-jain/STAIR-QKSD/tree/3146b5ea88f4bb08d7f8c35f3290ca4272fd0e67"
+
+# Use an allowlist so adding a paper script or dataset never changes the wheel.
+[tool.hatch.build]
+include = [
+    "/src/stair_qksd/__init__.py",
+    "/src/stair_qksd/api.py",
+    "/src/stair_qksd/_lags.py",
+    "/src/stair_qksd/inputs.py",
+    "/src/stair_qksd/linalg.py",
+    "/src/stair_qksd/stair.py",
+    "/tests/test_*.py",
+    "/examples/quickstart.py",
+    "/CITATION.cff",
+    "/docs/api.md",
+]
+
+[tool.hatch.build.targets.wheel]
+sources = ["src"]
+exclude = ["/tests", "/docs", "/examples", "/CITATION.cff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

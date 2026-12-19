@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from ._lags import component_lags, leave_one_out
 from .linalg import hermitize, toeplitz_hermitian
 
 
@@ -25,13 +26,7 @@ def sample_batches(s, M, n_c, n_h, B, rng):
 
 
 def lags(c_vals, h_vals, s, M):
-    shape = c_vals.shape[:-1]
-    c = np.ones(shape + (M,), dtype=complex)
-    c[..., 1:] = c_vals[..., : M - 1] + 1.0j * c_vals[..., M - 1:]
-    h_tilde = np.zeros(shape + (M,), dtype=complex)
-    h_tilde[..., :] = s.lam * h_vals[..., :M]
-    h_tilde[..., 1:] += 1.0j * s.lam * h_vals[..., M:]
-    return c, h_tilde + (s.alpha_I - s.E_ref) * c
+    return component_lags(c_vals, h_vals, M, s.lam, s.alpha_I - s.E_ref)
 
 
 @dataclass
@@ -63,9 +58,8 @@ def pencil(s, M, n_c, n_h, c_batch, h_batch):
 
 
 def folds(p, s):
-    B = p.B
-    c_loo = (p.c_batch.sum(axis=0)[None, :] - p.c_batch) / (B - 1)
-    h_loo = (p.h_batch.sum(axis=0)[None, :] - p.h_batch) / (B - 1)
+    c_loo = leave_one_out(p.c_batch)
+    h_loo = leave_one_out(p.h_batch)
     c, h = lags(c_loo, h_loo, s, p.M)
     return hermitize(toeplitz_hermitian(h)), hermitize(toeplitz_hermitian(c))
 

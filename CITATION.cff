@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
-title: "STAIR paper reproducibility code and data"
+title: "STAIR for quantum Krylov subspace diagonalization"
 type: software
 authors:
   - family-names: Jain
@@ -22,5 +22,6 @@ preferred-citation:
       given-names: Nicholas J.
       orcid: "https://orcid.org/0000-0002-1312-9781"
   journal: "arXiv preprint arXiv:2612.12031"
+  doi: "10.48550/arXiv.2612.12031"
   url: "https://arxiv.org/abs/2612.12031"
   year: 2026
