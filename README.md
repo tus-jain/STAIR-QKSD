@@ -16,9 +16,11 @@ python -m pip install .
 
 The package depends on NumPy and SciPy. You can also install a built wheel with `python -m pip install path/to/stair_qksd-0.1.0-py3-none-any.whl`. The wheel contains no datasets. The pinned `requirements.txt` is for paper reproduction only.
 
-## Quickstart
+## Quickstart with ordered shots
 
-This [runnable example](examples/quickstart.py) simulates signed outcomes from two levels at −1 and +1 with weights 0.75 and 0.25 and a time step with cos(τ) = 0.6. Replace the two shot arrays with your own measurements in the same convention.
+Give `solve_shots` one row of ordered ±1 outcomes per measured component. Here it splits each row of 10,000 shots into 25 consecutive batches of 400, builds the full matrices and all 25 leave-one-batch-out pairs, then selects the rank.
+
+The [runnable example](examples/quickstart.py) simulates two levels at −1 and +1 with weights 0.75 and 0.25 and a time step with cos(τ) = 0.6. Replace `c` and `h` with your own shot arrays and set the Hamiltonian scale and shift for your experiment.
 
 ```python
 import numpy as np
@@ -40,6 +42,15 @@ print(f"rank {result.rank}, energy {result.energy:.6f}, SE {result.standard_erro
 
 Expected output is `rank 2, energy -1.014690, SE 0.014485`. Here the exact target is −1, so the signed error is about −0.014690. The standard error estimates sampling variation at rank 2. It cannot account for a systematic bias common to all batches or variation in the selected rank. STAIR offers no variational guarantee.
 
+## What to save during an experiment
+
+**Save the grouping before pooling counts.** For the signed-outcome workflow, keep either of the following.
+
+- For `solve_shots`, save the ±1 outcomes in acquisition order for each component. Use consecutive batches only when their boundaries respect the experimental groups.
+- For `solve_counts`, save a separate `[n_plus, n_minus]` pair for **each batch and each component**. Use the same batch IDs for overlap and Hamiltonian measurements. A pooled histogram loses the information needed to omit a batch.
+
+Record each component's lag, real or imaginary part, outcome sign convention, `h_scale`, `h_shift` and energy units. If your analysis refits a nonlinear model, retain the grouped data and calibration inputs needed to repeat that fit, or save the full and omitted matrix pairs. See the [measurement checklist and array layouts](docs/api.md#what-to-save).
+
 ## Choose an input
 
 | What you have | Function | What STAIR computes |
@@ -50,7 +61,11 @@ Expected output is `rank 2, energy -1.014690, SE 0.014485`. Here the exact targe
 | Independent, equally weighted H and S estimates | `solve_batches` | Full and leave-one-batch-out means |
 | Full H and S plus paired leave-one-batch-out estimates | `solve` | Rank selection directly on supplied matrices |
 
-All five functions return the same `StairResult`. For example, if your workflow refits a nonlinear estimator for each omission, pass those refits directly.
+All five functions return the same `StairResult`.
+
+### Already have the full and leave-one-batch-out matrices?
+
+Pass your full estimates and paired refits directly. Bootstrap draws cannot replace the omitted pairs.
 
 ```python
 from stair_qksd import solve
@@ -59,8 +74,6 @@ result = solve(H, S, H_loo=H_loo, S_loo=S_loo)
 print(result.rank, result.energy, result.standard_error)
 print(result.diagnostics.marked_ranks, result.diagnostics.moves)
 ```
-
-**Keep experimental groupings intact.** Each batch must cover all measured components. An aggregate histogram, one pair of matrices, or bootstrap draws alone cannot recover the original jackknife. See [measurement layout, scaling and refits](docs/api.md) before using experimental data.
 
 ## Paper and citation
 

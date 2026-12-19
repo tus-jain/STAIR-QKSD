@@ -2,6 +2,25 @@
 
 All functions are available from `stair_qksd`. Each solves one noisy Hermitian generalized eigenvalue problem H v = E S v. H is the Hamiltonian in a Krylov basis of size M, and S is the overlap in the same basis. Use one energy unit and one energy zero throughout. For the distinct **unitary** eigenphase problem in Appendix I, use the [paper scripts](../REPRODUCE.md).
 
+## What to save
+
+Keep the acquisition record for each measured component. For the signed-shot workflow, a counts file can use one row per batch and component, for example
+
+```csv
+batch_id,signal,lag,part,n_plus,n_minus
+0,c,1,real,320,80
+0,c,1,imag,280,120
+0,u,0,real,100,300
+0,u,1,real,140,260
+0,u,1,imag,40,360
+```
+
+This illustrates **one** batch for M = 2. Repeat the five rows for every independent batch. Here `u` is the dimensionless Hamiltonian signal. To call `solve_counts`, group the rows by signal, align both arrays by batch ID, and order their components as [specified below](#signed-shots-and-counts). The function accepts arrays. CSV is just one storage option. Each component needs the same positive shot total across batches.
+
+If you save individual shots instead, keep acquisition order and any group IDs, including twirl IDs. Save the partition or its rule so you can reproduce the same omissions. Sorting shots by outcome or generating artificial batches from pooled counts destroys the measured batch variation.
+
+Alongside either format, keep the outcome-to-sign mapping, lag and quadrature convention, energy units, `h_scale`, `h_shift` and any reference energy used to shift the Hamiltonian. For raw bitstrings, also keep the circuit settings, bit ordering and observable mapping. For nonlinear mitigation, retain the per-group records at each noise level and calibration data, or archive `H`, `S`, `H_loo` and `S_loo` with their omission IDs.
+
 ## Which measurements can be combined?
 
 Use B ≥ 2 independent, comparable, equally weighted batches. The paper uses 25. Each batch must cover the whole measurement design. Within a batch, H and S can share measurements. Whenever one group is omitted, remove its contribution to **all** components it influenced. Keep common acquisition IDs aligned across arrays, lags, quadratures and noise levels. Avoid splitting a twirl or another correlated unit across batches. Temporal drift can also violate independence.

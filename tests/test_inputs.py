@@ -7,9 +7,16 @@ import pytest
 from stair_qksd import solve, solve_batches, solve_counts, solve_lags, solve_shots
 
 
-def test_quickstart():
-    path = Path(__file__).resolve().parents[1] / "examples" / "quickstart.py"
+def test_quickstart(capsys):
+    root = Path(__file__).resolve().parents[1]
+    path = root / "examples" / "quickstart.py"
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    first_example = readme.split("```python\n", 1)[1].split("```", 1)[0].strip()
+    # The runnable script also has a one-paragraph module docstring.
+    assert first_example == path.read_text(encoding="utf-8").split("\n\n", 1)[1].strip()
     result = runpy.run_path(str(path))["result"]
+    assert result.diagnostics.loo_energies.shape == (25, 2)
+    assert f"`{capsys.readouterr().out.strip()}`" in readme
     assert result.rank == 2
     assert result.energy == pytest.approx(-1.014690, abs=1e-6)
     assert result.standard_error == pytest.approx(0.014485, abs=1e-6)
