@@ -15,9 +15,9 @@ batch_id,signal,lag,part,n_plus,n_minus
 0,u,1,imag,40,360
 ```
 
-This illustrates **one** batch for M = 2. Repeat the five rows for every independent batch. Here `u` is the dimensionless Hamiltonian signal. To call `solve_counts`, group the rows by signal, align both arrays by batch ID, and order their components as [specified below](#signed-shots-and-counts). The function accepts arrays. CSV is just one storage option. Each component needs the same positive shot total across batches.
+This illustrates **one** batch for M = 2. Repeat the five rows for every independent batch. Here `u` is the dimensionless Hamiltonian signal. To call `solve_counts`, group the rows by signal, align both arrays by batch ID, and order their components as [specified below](#signed-shots-and-counts). The function accepts arrays. CSV is just one storage option. For each component, the total shot count `n_plus + n_minus` must be the same nonzero number in every batch. Different components may have different totals.
 
-If you save individual shots instead, keep acquisition order and any group IDs, including twirl IDs. Save the partition or its rule so you can reproduce the same omissions. Sorting shots by outcome or generating artificial batches from pooled counts destroys the measured batch variation.
+If you save individual shots, preserve acquisition order and group IDs, including twirl IDs. Save the partition or its rule so you can reproduce the same omissions. Pooling counts discards the original batch membership. Splitting a pooled histogram into new batches cannot recover the variation observed between experimental batches.
 
 Alongside either format, keep the outcome-to-sign mapping, lag and quadrature convention, energy units, `h_scale`, `h_shift` and any reference energy used to shift the Hamiltonian. For raw bitstrings, also keep the circuit settings, bit ordering and observable mapping. For nonlinear mitigation, retain the per-group records at each noise level and calibration data, or archive `H`, `S`, `H_loo` and `S_loo` with their omission IDs.
 
