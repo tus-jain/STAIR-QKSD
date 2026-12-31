@@ -106,6 +106,8 @@ def main():
     spin["Q"] = spin.lam / spin.W * np.sqrt(spin.n_c / spin.n_h)
     table(mol, f"Table: benchmark molecules, {len(mol):,} calculations")
     table(spin, f"Table: spin and lattice models, {len(spin):,} calculations")
+    full = pd.read_csv(DATA / "benchmark" / "molecules.csv.gz", low_memory=False)
+    table(full, f"Table: all benchmark molecules, {len(full):,} calculations")
     q_table(mol, spin)
     appendix_numbers(mol)
     text_numbers(mol, spin)

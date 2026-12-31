@@ -71,11 +71,12 @@ The revised manuscript adds Sec. V and Appendix J, which run STAIR unchanged on 
 
 | Revised-manuscript item | Script | Output |
 |---|---|---|
-| Fig. 3, success and false low energies against the number of shots and the Krylov dimension | `scripts/figures/shots_dimension.py` | `figures/figN3_shots_M.pdf` |
+| Fig. 3, success and false low energies against the number of shots, the Krylov dimension and the noise scale Q | `scripts/figures/shots_dimension.py` | `figures/figN3_shots_M.pdf` |
 | Fig. 5, energy error at each rank and rank returned by each rule, hardware data | `scripts/figures/hardware_band.py` | `figures/figH1_ranks_merged.pdf` |
 | Fig. 6, large errors and sign of the errors, hardware data | `scripts/figures/hardware_bars.py` | `figures/figN5_hardware.pdf` |
 | Fig. 7, STAIR against the published rule of each other subspace method | `scripts/figures/subspace_methods.py` | `figures/figN6_family.pdf` |
-| Table VIII and the numbers of Sec. V and Appendix J | `scripts/analysis/subspace_methods.py` | printed |
+| Table VI, all 159,936 benchmark calculations | `scripts/analysis/benchmark_tables.py` | printed |
+| Table IX and the numbers of Sec. V and Appendix J | `scripts/analysis/subspace_methods.py` | printed |
 
 The bases, the noise, the published rules and one calculation with every rule are in `src/stair_qksd/subspace_methods.py`.
 
