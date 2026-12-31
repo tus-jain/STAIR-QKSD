@@ -67,11 +67,12 @@ Each figure script also prints the numbers quoted in the text for that figure.
 
 ### Revised manuscript
 
-The revised manuscript adds Sec. V and Appendix J, which run STAIR unchanged on quantum Lanczos (QLanczos), quantum subspace expansion (QSE) and a nonorthogonal quantum eigensolver (NOQE), and redraws four figures. Its figure and table numbers are used below. `reproduce.sh` also runs these scripts.
+The revised manuscript adds Sec. V and Appendix J, which run STAIR unchanged on quantum Lanczos (QLanczos), quantum subspace expansion (QSE) and a nonorthogonal quantum eigensolver (NOQE), and redraws five figures. Its figure and table numbers are used below. `reproduce.sh` also runs these scripts.
 
 | Revised-manuscript item | Script | Output |
 |---|---|---|
 | Fig. 3, success and false low energies against the number of shots, the Krylov dimension and the noise scale Q | `scripts/figures/shots_dimension.py` | `figures/figN3_shots_M.pdf` |
+| Fig. 4, success and large-error rates of each rule on the six common molecules | `scripts/figures/common_molecules_bars.py` | `figures/figN4_common_molecules.pdf` |
 | Fig. 5, energy error at each rank and rank returned by each rule, hardware data | `scripts/figures/hardware_band.py` | `figures/figH1_ranks_merged.pdf` |
 | Fig. 6, large errors and sign of the errors, hardware data | `scripts/figures/hardware_bars.py` | `figures/figN5_hardware.pdf` |
 | Fig. 7, STAIR against the published rule of each other subspace method | `scripts/figures/subspace_methods.py` | `figures/figN6_family.pdf` |

@@ -27,6 +27,7 @@ bash scripts/figures/render_overview.sh
 "$py" scripts/analysis/margins.py
 "$py" scripts/analysis/uqksd.py
 "$py" scripts/figures/shots_dimension.py
+"$py" scripts/figures/common_molecules_bars.py
 "$py" scripts/figures/hardware_band.py
 "$py" scripts/figures/hardware_bars.py
 "$py" scripts/figures/subspace_methods.py

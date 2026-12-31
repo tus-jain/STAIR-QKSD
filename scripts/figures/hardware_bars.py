@@ -4,7 +4,7 @@ import numpy as np
 from scripts.figures.common import INK, apply_style, better, fmt, save
 from scripts.figures.hardware import HWG, WIDTH, boot_energies, errors, inf_abs
 
-H = 2.75
+H = 2.15
 SIGN = (("#d6604d", 0, "more than 3 below $E_0$", "#b2182b", "left"), ("#bdbdbd", 50, "within 3", "#555555", "center"),
         ("#4393c3", 100, "more than 3 above", "#2166ac", "right"))
 
