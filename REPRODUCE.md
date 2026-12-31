@@ -67,7 +67,7 @@ Each figure script also prints the numbers quoted in the text for that figure.
 
 ### Revised manuscript
 
-The revised manuscript adds Sec. V and Appendix J, which run STAIR unchanged on quantum Lanczos (QLanczos), quantum subspace expansion (QSE) and a nonorthogonal quantum eigensolver (NOQE), and redraws five figures. Its figure and table numbers are used below. `reproduce.sh` also runs these scripts.
+The revised manuscript adds Sec. V and Appendix J, which run STAIR unchanged on quantum Lanczos (QLanczos), quantum subspace expansion (QSE) and a nonorthogonal quantum eigensolver (NOQE), and redraws six figures. Its figure and table numbers are used below. `reproduce.sh` also runs these scripts.
 
 | Revised-manuscript item | Script | Output |
 |---|---|---|
@@ -76,6 +76,7 @@ The revised manuscript adds Sec. V and Appendix J, which run STAIR unchanged on 
 | Fig. 5, energy error at each rank and rank returned by each rule, hardware data | `scripts/figures/hardware_band.py` | `figures/figH1_ranks_merged.pdf` |
 | Fig. 6, large errors and sign of the errors, hardware data | `scripts/figures/hardware_bars.py` | `figures/figN5_hardware.pdf` |
 | Fig. 7, STAIR against the published rule of each other subspace method | `scripts/figures/subspace_methods.py` | `figures/figN6_family.pdf` |
+| Fig. 15, paired comparisons of STAIR with each other rule, hardware data | `scripts/figures/hardware_paired.py` | `figures/figN15_hardware_paired.pdf` |
 | Table VI, all 159,936 benchmark calculations | `scripts/analysis/benchmark_tables.py` | printed |
 | Table IX and the numbers of Sec. V and Appendix J | `scripts/analysis/subspace_methods.py` | printed |
 

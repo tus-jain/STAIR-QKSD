@@ -30,5 +30,6 @@ bash scripts/figures/render_overview.sh
 "$py" scripts/figures/common_molecules_bars.py
 "$py" scripts/figures/hardware_band.py
 "$py" scripts/figures/hardware_bars.py
+"$py" scripts/figures/hardware_paired.py
 "$py" scripts/figures/subspace_methods.py
 "$py" scripts/analysis/subspace_methods.py
