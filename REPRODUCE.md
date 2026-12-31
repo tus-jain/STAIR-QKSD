@@ -65,6 +65,20 @@ python scripts/figures/headline.py
 
 Each figure script also prints the numbers quoted in the text for that figure.
 
+### Revised manuscript
+
+The revised manuscript adds Sec. V and Appendix J, which run STAIR unchanged on quantum Lanczos (QLanczos), quantum subspace expansion (QSE) and a nonorthogonal quantum eigensolver (NOQE), and redraws four figures. Its figure and table numbers are used below. `reproduce.sh` also runs these scripts.
+
+| Revised-manuscript item | Script | Output |
+|---|---|---|
+| Fig. 3, success and false low energies against the number of shots and the Krylov dimension | `scripts/figures/shots_dimension.py` | `figures/figN3_shots_M.pdf` |
+| Fig. 5, energy error at each rank and rank returned by each rule, hardware data | `scripts/figures/hardware_band.py` | `figures/figH1_ranks_merged.pdf` |
+| Fig. 6, large errors and sign of the errors, hardware data | `scripts/figures/hardware_bars.py` | `figures/figN5_hardware.pdf` |
+| Fig. 7, STAIR against the published rule of each other subspace method | `scripts/figures/subspace_methods.py` | `figures/figN6_family.pdf` |
+| Table VIII and the numbers of Sec. V and Appendix J | `scripts/analysis/subspace_methods.py` | printed |
+
+The bases, the noise, the published rules and one calculation with every rule are in `src/stair_qksd/subspace_methods.py`.
+
 STAIR is implemented in `src/stair_qksd/stair.py` (`context` and `run`). The measurement model is in `src/stair_qksd/measurement.py`, the other rules are in `src/stair_qksd/comparators.py`, and one benchmark calculation, with every rule, is `evaluate` in `src/stair_qksd/benchmark.py`.
 
 ## Data
@@ -78,6 +92,7 @@ STAIR is implemented in `src/stair_qksd/stair.py` (`context` and `run`). The mea
 - `data/uqksd/`: the unitary QKSD calculations of Appendix I.
 - `data/overview/`: the example calculation of Fig. 1.
 - `data/hardware/`: the hardware data of Sec. IV. See below.
+- `data/subspace_methods/`: the QLanczos, QSE and NOQE calculations of Sec. V of the revised manuscript, with the energy error of each rule in units of chemical accuracy from the noise-free subspace energy. `system` is the molecule key of `data/molecules/` for QLanczos and the molecule for QSE and NOQE, and `setting` is the imaginary time step in Ha<sup>-1</sup> for QLanczos and the stretch factor for QSE and NOQE.
 
 Arrays are stored as NPZ, tables as CSV and metadata as JSON.
 
@@ -95,6 +110,7 @@ python scripts/data/run_walks.py
 python scripts/data/run_constants.py               # about 45 minutes on 3 cores
 python scripts/data/run_uqksd.py
 python scripts/data/run_overview_example.py
+python scripts/data/run_subspace_methods.py     # PySCF, about 5 minutes on 3 cores
 ```
 
 ## Hardware data
